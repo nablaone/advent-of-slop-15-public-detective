@@ -12,7 +12,6 @@ body {
   position: relative;
   flex: 1;
   overflow: hidden;
-  cursor: crosshair;
   touch-action: none;
   user-select: none;
 }
@@ -26,125 +25,6 @@ body {
     rgb(255 calc(200 - var(--heat) * 170) 40 / calc(var(--heat) * 0.7));
   transition: box-shadow 0.3s;
 }
-.wall {
-  position: absolute;
-  inset: 0 0 66% 0;
-  background:
-    radial-gradient(circle at 20px 20px, #fff6 3px, transparent 4px) 0 0 / 40px 40px,
-    linear-gradient(#a8d8f0, #8ec5e6);
-  border-bottom: 10px solid #e9e1d3;
-}
-.window {
-  position: absolute;
-  left: 8%;
-  top: 18%;
-  width: 14%;
-  height: 62%;
-  background: linear-gradient(#22356b, #4f6fb8);
-  border: 8px solid #fff;
-  box-shadow: inset 0 0 0 4px #fff;
-}
-.window::after {
-  content: '❄️ ⭐ ❄️';
-  position: absolute;
-  inset: 20% 0 0;
-  text-align: center;
-  font-size: 18px;
-  letter-spacing: 8px;
-}
-.poster {
-  position: absolute;
-  left: 30%;
-  top: 22%;
-  font-size: 52px;
-  background: #fff3c4;
-  padding: 6px 14px;
-  transform: rotate(-6deg);
-  box-shadow: 2px 3px 0 #0002;
-}
-.shelf {
-  position: absolute;
-  right: 26%;
-  top: 46%;
-  width: 18%;
-  height: 10px;
-  background: #8a5a32;
-}
-.shelf::before {
-  content: '📚🏆🧸🪴';
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  font-size: 30px;
-}
-.floor {
-  position: absolute;
-  inset: 34% 0 0 0;
-  background:
-    repeating-linear-gradient(90deg, #0000 0 118px, #6b4426 118px 120px),
-    repeating-linear-gradient(#c58d58 0 38px, #b67e4b 38px 40px);
-}
-.rug {
-  position: absolute;
-  left: 22%;
-  top: 52%;
-  width: 52%;
-  height: 38%;
-  border-radius: 50%;
-  background: repeating-radial-gradient(#e85d75 0 14px, #f7c948 14px 28px, #5bc0be 28px 42px);
-  opacity: 0.85;
-}
-.bed {
-  position: absolute;
-  right: 2%;
-  top: 22%;
-  font-size: min(26vh, 240px);
-  line-height: 1;
-}
-
-.item {
-  position: absolute;
-  transform: translate(-50%, -50%) rotate(var(--rot));
-  transition: left 0.35s cubic-bezier(.2,.9,.3,1.3), top 0.35s cubic-bezier(.2,.9,.3,1.3), transform 0.35s;
-  pointer-events: none;
-  line-height: 1;
-  filter: drop-shadow(1px 2px 0 #0003);
-}
-.target.revealed {
-  animation: pop 0.6s ease-out forwards;
-}
-@keyframes pop {
-  0% { transform: translate(-50%, -50%) scale(1); }
-  60% { transform: translate(-50%, -50%) scale(3.4) rotate(12deg); }
-  100% { transform: translate(-50%, -50%) scale(2.6); filter: drop-shadow(0 0 12px #ff0); }
-}
-
-.puff {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  margin: -60px 0 0 -60px;
-  border-radius: 50%;
-  border: 4px dashed #fff;
-  z-index: 55;
-  pointer-events: none;
-  animation: puff 0.5s ease-out forwards;
-}
-@keyframes puff {
-  from { transform: scale(0.3); opacity: 1; }
-  to { transform: scale(1.2); opacity: 0; }
-}
-.confetti {
-  position: absolute;
-  z-index: 70;
-  font-size: 26px;
-  pointer-events: none;
-  animation: fly 1.2s ease-out forwards;
-}
-@keyframes fly {
-  to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; }
-}
-
 .hud {
   position: absolute;
   left: 12px;
@@ -178,24 +58,29 @@ body {
 }
 .mercury { width: 100%; transition: height 0.25s, background 0.25s; }
 
-.banner {
+.overlay {
   position: absolute;
-  left: 50%;
-  top: 40%;
-  transform: translate(-50%, -50%);
+  inset: 0;
   z-index: 90;
+  display: grid;
+  place-items: center;
+  background: #0006;
+  cursor: default;
+}
+.overlay.hidden, .touch.hidden { display: none; }
+.card {
+  max-width: min(440px, calc(100vw - 32px));
   padding: 20px 28px;
   text-align: center;
   background: #fffdf5;
   border: 3px solid #222;
   border-radius: 16px;
   box-shadow: 6px 6px 0 #222;
-  font-size: 18px;
-  cursor: default;
+  font-size: 17px;
 }
-.banner.hidden { display: none; }
-.banner .big { font-size: 40px; font-weight: bold; margin-bottom: 6px; }
-.banner button {
+.card .big { font-size: 40px; font-weight: bold; margin-bottom: 6px; }
+.card .keys { font-size: 14px; color: #666; }
+.card button {
   margin-top: 14px;
   font: inherit;
   font-size: 18px;
@@ -206,8 +91,59 @@ body {
   box-shadow: 3px 3px 0 #222;
   cursor: pointer;
 }
-.banner button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #222; }
-
+.card button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #222; }
+canvas { display: block; position: absolute; inset: 0; }
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  z-index: 50;
+  pointer-events: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0008;
+}
+.touch .stick {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 120px;
+  height: 120px;
+  z-index: 70;
+  border-radius: 50%;
+  background: #fff3;
+  border: 3px solid #fff8;
+  touch-action: none;
+}
+.touch .knob {
+  position: absolute;
+  left: 35px;
+  top: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fffc;
+  pointer-events: none;
+}
+.touch .digbtn {
+  position: absolute;
+  right: 20px;
+  bottom: 30px;
+  z-index: 70;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #222;
+  background: #f7c948;
+  box-shadow: 3px 3px 0 #222;
+  font: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  touch-action: none;
+}
 .public {
   display: flex;
   justify-content: space-around;
