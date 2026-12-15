@@ -146,19 +146,19 @@ function newRound() {
   targetEl.classList.add('target');
 
   const pool = CLUTTER.filter((e) => e !== target.emoji);
-  const n = Math.round((w * (h - top)) / 1500);
+  const n = Math.round((w * (h - top)) / 6000);
   for (let i = 0; i < n; i++) {
     const x = rand(0, w);
     const y = rand(top + 10, h);
-    const size = rand(26, 58);
+    const size = rand(24, 44);
     const el = addItem(pick(pool), x, y, size, Math.floor(rand(1, 40)));
     clutter.push({ el, x, y, size });
   }
   // Pile some mess right on top of the lost thing.
-  for (let i = 0; i < 7; i++) {
-    const x = tx + rand(-18, 18);
-    const y = ty + rand(-18, 18);
-    const size = rand(34, 56);
+  for (let i = 0; i < 3; i++) {
+    const x = tx + rand(-8, 8);
+    const y = ty + rand(-8, 8);
+    const size = rand(36, 48);
     const el = addItem(pick(pool), x, y, size, Math.floor(rand(10, 40)));
     clutter.push({ el, x, y, size });
   }
