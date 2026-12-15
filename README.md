@@ -1,32 +1,20 @@
-# My Advent of AI Slop entry
+# Zimno-gorąco: Public detective
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 15 of [Advent of AI Slop](https://advent-of-slop.quesma.com), "Public detective".
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Play it: https://nablaone.github.io/advent-of-slop-15-public-detective/
 
-## Publishing
+A game of hot and cold ("zimno-gorąco" in Polish) in a messy child's room. Something is lost under the toys: Mum's
+keys, the hamster, Grandma's ring. Move the mouse (or drag a finger) and the public, a row of family members and pets,
+shouts how warm you are: lodowato, zimno, chłodno, letnio, ciepło, gorąco, parzy. Click (or tap) to dig and push the
+mess aside. You have 12 digs per lost thing.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- All pictures are the system's emoji font. No external data, images or sounds; the sounds are made in the browser
+  with the Web Audio API.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Built with Claude Code (model: Claude Opus 5.5), in one session: plain TypeScript and CSS on the Vite template, tested
+in headless Chrome with Playwright. Tokens used: not measured.
